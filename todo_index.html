@@ -1,0 +1,23 @@
+<!DOCTYPE html><html><head><meta charset='UTF-8'><meta name='viewport' content='width=device-width,initial-scale=1'>
+<title>To-Do List Manager</title>
+<style>
+body{font-family:Arial;background:#eef;padding:30px}
+.box{max-width:700px;margin:auto;background:#fff;padding:20px;border-radius:10px;box-shadow:0 0 10px #bbb}
+input,button{padding:10px}button{cursor:pointer}
+ul{padding:0}
+li{list-style:none;background:#f4f4f4;margin:8px 0;padding:10px;display:flex;justify-content:space-between}
+.done{text-decoration:line-through;color:gray}
+</style></head><body>
+<div class='box'><h1>To‑Do List Manager</h1>
+<input id='task' placeholder='Enter task'>
+<button onclick='addTask()'>Add Task</button>
+<ul id='list'></ul></div>
+<script>
+let tasks=JSON.parse(localStorage.getItem('tasks')||'[]');
+function save(){localStorage.setItem('tasks',JSON.stringify(tasks))}
+function render(){list.innerHTML='';tasks.forEach((t,i)=>{list.innerHTML+=`<li class="${t.done?'done':''}">${t.text}<span><button onclick="toggle(${i})">✔</button> <button onclick="delTask(${i})">🗑</button></span></li>`});save();}
+function addTask(){if(task.value.trim()=='')return;tasks.push({text:task.value,done:false});task.value='';render();}
+function toggle(i){tasks[i].done=!tasks[i].done;render();}
+function delTask(i){tasks.splice(i,1);render();}
+render();
+</script></body></html>
